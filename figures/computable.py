@@ -59,54 +59,162 @@ def axes(s, x0, y0, x1, y1, color=INK):
 
 # ----------------------------------------------------------------- figure 1
 def fig_prefix():
-    h = 560
+    h = 720
     s = SVG(W, h)
-    kicker(s, "图 1 / FINITE OBSERVATION")
-    title(s, "读到第 n 位，你只知道一个区间",
-          "实数不是有限对象；程序拿到的是它的一个近似，读得越多，区间越窄")
+    kicker(s, "图 1 / REFINEMENT")
+    title(s, "相等：每一层都重叠；不等：总有一层分开",
+          "读得越细，区间越窄；相等时两个区间永远重叠，不等时迟早分开")
 
-    y = 390
-    x0, x1 = 80, 820
-    s.line((x0, y), (x1, y), color=INK, sw=2.2)
-    for i in range(11):
-        x = x0 + (x1 - x0) * i / 10
-        s.line((x, y - 6), (x, y + 6), color=INK, sw=1.2)
-        s.text(x, y + 24, "%.1f" % (i / 10), size=10.5, fill=MUTED,
-               anchor="middle", family=MONO)
-
-    cx = x0 + (x1 - x0) * 0.42
-    bars = [(180, 330, "I₀", 0.10), (110, 300, "I₁", 0.14),
-            (55, 270, "I₂", 0.22)]
-    for half, yy, name, op in bars:
-        s.rect(cx - half, yy, 2 * half, 24, rx=8, fill=GREEN, opacity=op,
+    # left: x = y, every level overlaps
+    panel(s, 30, 145, 400, 480)
+    label(s, 54, 180, "相等：每一层都重叠", color=GREEN, size=15, weight="700")
+    ax, ay, ex = 90, 560, 400
+    s.line((ax, ay), (ex, ay), color=INK, sw=2)
+    cx = ax + 160
+    s.line((cx, 205), (cx, ay), color=GREEN, sw=1, dash="4 5", opacity=0.3)
+    for i, (yy, half) in enumerate([(220, 100), (320, 60), (420, 30)]):
+        s.rect(cx - half, yy, 2 * half, 24, rx=12, fill=GREEN, opacity=0.16,
                stroke=GREEN, sw=1.2)
-        s.text(cx - half - 10, yy + 17, name, size=11, fill=GREEN,
-               anchor="end", family=MONO)
+        s.rect(cx - half, yy + 30, 2 * half, 24, rx=12, fill=BLUE,
+               opacity=0.16, stroke=BLUE, sw=1.2)
+        s.text(54, yy + 18, ("n", "n+1", "n+2")[i], size=11, fill=MUTED,
+               family=MONO)
+    s.circle(cx, ay, 5.5, fill=GREEN, stroke=PAPER, sw=1.4)
+    s.text(cx, ay + 24, "x = y", size=12, fill=GREEN, anchor="middle",
+           family=MONO)
+    s.text(54, 610, "所有层都重叠：没有“不等”的有限信息。", size=11.5,
+           fill=MUTED)
 
-    px, py = cx, cx + 30
-    s.line((cx, 294), (cx, y), color=GREEN, sw=1, dash="4 5", opacity=0.5)
-    s.line((py, 294), (py, y), color=BLUE, sw=1, dash="4 5", opacity=0.5)
-    s.circle(px, y, 5.5, fill=RED, stroke=PAPER, sw=1.4)
-    s.circle(py, y, 5.5, fill=BLUE, stroke=PAPER, sw=1.4)
-    s.text(px, y - 18, "x", size=13, fill=RED, anchor="middle", family=MONO)
-    s.text(py, y - 18, "y", size=13, fill=BLUE, anchor="middle", family=MONO)
-    s.text(cx + 72, 282, "x 和 y 都在 I₂ 里", size=11.5, fill=MUTED)
+    # right: x != y, coarse levels overlap, fine level separates
+    panel(s, 470, 145, 400, 480)
+    label(s, 494, 180, "不等：总有一层分开", color=AMBER, size=15,
+          weight="700")
+    ax, ay, ex = 530, 560, 840
+    s.line((ax, ay), (ex, ay), color=INK, sw=2)
+    x1, x2 = ax + 120, ax + 200
+    s.line((x1, 205), (x1, ay), color=GREEN, sw=1, dash="4 5", opacity=0.3)
+    s.line((x2, 205), (x2, ay), color=BLUE, sw=1, dash="4 5", opacity=0.3)
+    for i, (yy, half) in enumerate([(220, 120), (320, 70), (420, 30)]):
+        s.rect(x1 - half, yy, 2 * half, 24, rx=12, fill=GREEN, opacity=0.16,
+               stroke=GREEN, sw=1.2)
+        s.rect(x2 - half, yy + 30, 2 * half, 24, rx=12, fill=BLUE,
+               opacity=0.16, stroke=BLUE, sw=1.2)
+        s.text(494, yy + 18, ("n", "n+1", "n+2")[i], size=11, fill=MUTED,
+               family=MONO)
+    s.circle(x1, ay, 5.5, fill=GREEN, stroke=PAPER, sw=1.4)
+    s.circle(x2, ay, 5.5, fill=BLUE, stroke=PAPER, sw=1.4)
+    s.text(x1, ay + 24, "x", size=12, fill=GREEN, anchor="middle",
+           family=MONO)
+    s.text(x2, ay + 24, "y", size=12, fill=BLUE, anchor="middle",
+           family=MONO)
+    s.text(494, 610, "读到 n+2：区间分开，确认 x ≠ y。", size=11.5,
+           fill=MUTED)
 
-    s.rect(80, 160, 190, 74, rx=10, fill=PANEL, stroke=INK, sw=1.5)
-    s.text(175, 188, "程序：读 n 位", size=12.5, fill=INK, anchor="middle",
-           weight="600")
-    s.text(175, 210, "只能看到 I₂", size=11, fill=MUTED, anchor="middle")
-    s.arrow((272, 202), (cx - 80, 276), color=MUTED, sw=1.2, dash="4 5",
-            curve=14)
-
-    s.text(80, 470, "x 和 y 的前 n 位可以完全一样；任何只读 n 位的程序，都分不清它们。",
-           size=13.6, fill=INK)
-    s.text(80, 498, "这不是精度不够：再高的精度也只是一个有限区间，而“相等”要求无限精度。",
-           size=12.6, fill=MUTED)
+    s.text(40, 660, "相等：所有层都重叠；程序只能一直读。", size=13.2,
+           fill=INK)
+    s.text(40, 686, "不等：总有一层分开；那是“不等”的有限信息。", size=12.4,
+           fill=MUTED)
     s.save("comp-01-prefix")
 
 
 # ----------------------------------------------------------------- figure 2
+def fig_epsilon_delta():
+    h = 600
+    s = SVG(W, h)
+    kicker(s, "图 3 / EPSILON-DELTA")
+    title(s, "连续：ε-带能拉回 δ-带",
+          "对每个输出误差 ε，找一个输入精度 δ；阶梯函数在 0 处找不到")
+
+    # left: x^2
+    panel(s, 30, 145, 400, 380)
+    label(s, 120, 170, "连续：f(x) = x²", color=GREEN, size=15, weight="700")
+    ax, ay, ex, ey = 90, 480, 400, 190
+    xmin, xmax = -0.1, 1.8
+    ymin, ymax = -0.15, 3.2
+
+    def X(x):
+        return ax + (x - xmin) / (xmax - xmin) * (ex - ax)
+
+    def Y(y):
+        return ay - (y - ymin) / (ymax - ymin) * (ay - ey)
+
+    s.arrow((ax, Y(0)), (ex + 8, Y(0)), color=INK, sw=1.6)
+    s.arrow((X(0), ay), (X(0), ey - 8), color=INK, sw=1.6)
+    s.text(ex + 10, Y(0) + 4, "x", size=11, fill=INK, style="italic", family=SERIF)
+    s.text(X(0) - 12, ey - 6, "y", size=11, fill=INK, style="italic", family=SERIF)
+
+    pts = []
+    for i in range(201):
+        x = 0.0 + 1.8 * i / 200
+        pts.append((X(x), Y(x * x)))
+    curve(s, pts, GREEN, 2.2)
+
+    x0, f0, eps, delta = 1.2, 1.44, 0.6, 0.2
+    s.rect(ax, Y(f0 + eps), ex - ax, Y(f0 - eps) - Y(f0 + eps),
+           fill=AMBER, opacity=0.10, stroke="none")
+    s.rect(X(x0 - delta), ey, X(x0 + delta) - X(x0 - delta), ay - ey,
+           fill=GREEN, opacity=0.08, stroke="none")
+    for yv, lab in [(f0 - eps, "f(x₀)−ε"), (f0, "f(x₀)"), (f0 + eps, "f(x₀)+ε")]:
+        s.line((ax, Y(yv)), (ex, Y(yv)), color=AMBER, sw=1, dash="4 5")
+        s.text(ax - 8, Y(yv) + 4, lab, size=10, fill=AMBER, anchor="end",
+               family=MONO)
+    for xv, lab in [(x0 - delta, "x₀−δ"), (x0, "x₀"), (x0 + delta, "x₀+δ")]:
+        s.line((X(xv), ay), (X(xv), ey), color=GREEN, sw=1, dash="4 5")
+        s.text(X(xv), ay + 18, lab, size=10, fill=GREEN, anchor="middle",
+               family=MONO)
+    s.circle(X(x0), Y(f0), 5, fill=RED, stroke=PAPER, sw=1.4)
+    s.text(54, 516, "δ-带里的曲线整个落在 ε-带里：找得到 δ。", size=11.2,
+           fill=MUTED)
+
+    # right: step function
+    panel(s, 470, 145, 400, 380)
+    label(s, 480, 170, "不连续：阶梯函数", color=RED, size=14, weight="700")
+    ax, ay, ex, ey = 530, 480, 840, 190
+    xmin, xmax = -1.0, 1.0
+    ymin, ymax = -0.2, 1.6
+
+    def X2(x):
+        return ax + (x - xmin) / (xmax - xmin) * (ex - ax)
+
+    def Y2(y):
+        return ay - (y - ymin) / (ymax - ymin) * (ay - ey)
+
+    s.arrow((ax, Y2(0)), (ex + 8, Y2(0)), color=INK, sw=1.6)
+    s.arrow((X2(0), ay), (X2(0), ey - 8), color=INK, sw=1.6)
+    s.text(ex + 10, Y2(0) + 4, "x", size=11, fill=INK, style="italic", family=SERIF)
+    s.text(X2(0) + 8, ey - 6, "y", size=11, fill=INK, style="italic", family=SERIF, anchor="start")
+
+    xm = X2(0)
+    s.line((ax, Y2(0)), (xm, Y2(0)), color=RED, sw=2.6)
+    s.line((xm, Y2(1)), (ex, Y2(1)), color=RED, sw=2.6)
+    s.line((xm, Y2(0)), (xm, Y2(1)), color=RED, sw=1, dash="4 5")
+    s.circle(xm, Y2(1), 4, fill=RED, stroke=PAPER, sw=1.4)
+    s.circle(xm, Y2(0), 4, fill=PAPER, stroke=RED, sw=1.4)
+    s.text(xm, ay + 20, "0", size=10, fill=MUTED, anchor="middle", family=MONO)
+
+    eps2 = 0.5
+    s.rect(ax, Y2(1 + eps2), ex - ax, Y2(1 - eps2) - Y2(1 + eps2),
+           fill=AMBER, opacity=0.10, stroke="none")
+    for yv, lab in [(1 - eps2, "f(0)−ε"), (1, "f(0)"), (1 + eps2, "f(0)+ε")]:
+        s.line((ax, Y2(yv)), (ex, Y2(yv)), color=AMBER, sw=1, dash="4 5")
+        s.text(ax - 8, Y2(yv) + 4, lab, size=10, fill=AMBER, anchor="end",
+               family=MONO)
+    delta2 = 0.3
+    s.rect(X2(-delta2), ey, X2(delta2) - X2(-delta2), ay - ey,
+           fill=GREEN, opacity=0.07, stroke=GREEN, sw=1, dash="4 5")
+    s.text(X2(-delta2), ay + 18, "−δ", size=10, fill=GREEN, anchor="middle",
+           family=MONO)
+    s.text(X2(delta2), ay + 18, "δ", size=10, fill=GREEN, anchor="middle",
+           family=MONO)
+    s.text(494, 516, "δ 再小，带里也有 x<0，函数值 0 在 ε-带外。", size=11.2,
+           fill=MUTED)
+
+    s.text(40, 545, "这就是“开集原像是开集”的 ε-δ 版本：输出的 ε-带，拉回输入的 δ-带。",
+           size=13.0, fill=INK)
+    s.text(40, 575, "不连续的点，就是拉不回去的地方。", size=12.2, fill=MUTED)
+    s.save("comp-03-epsilon-delta")
+
+
 def fig_square():
     h = 540
     s = SVG(W, h)
@@ -150,13 +258,13 @@ def fig_square():
 def fig_continuity():
     h = 620
     s = SVG(W, h)
-    kicker(s, "图 3 / CONTINUOUS OR NOT")
+    kicker(s, "图 4 / CONTINUOUS OR NOT")
     title(s, "连续与不连续：看原像是不是开集",
           "要确认 f(x) ∈ V，只需要确认 x ∈ f⁻¹(V)；连续性保证后者是开集")
 
     # left: x^2
     panel(s, 30, 145, 400, 380)
-    label(s, 54, 180, "连续：f(x) = x²", color=GREEN, size=15, weight="700")
+    label(s, 120, 170, "连续：f(x) = x²", color=GREEN, size=15, weight="700")
     ax, ay = 90, 470
     ex, ey = 400, 210
     axes(s, ax, ay, ex, ey)
@@ -174,7 +282,7 @@ def fig_continuity():
         pts.append((px, py))
     curve(s, pts, GREEN, 2.4)
 
-    # V = (1/4, 9/4), preimage = (1/2, 3/2)
+    # V = (1/4, 9/4), preimage = (-3/2, -1/2) ∪ (1/2, 3/2)
     for yv, lab in [(0.25, "1/4"), (2.25, "9/4")]:
         yy = ay - yv / 4 * 240
         s.line((ax, yy), (ex, yy), color=AMBER, sw=1, dash="4 5")
@@ -182,18 +290,21 @@ def fig_continuity():
                family=MONO)
     s.rect(ax, ay - 2.25 / 4 * 240, 300, (2.25 - 0.25) / 4 * 240,
            fill=AMBER, opacity=0.08, stroke="none")
-    for xv in [0.5, 1.5]:
+    xlabels = {0.5: "1/2", 1.5: "3/2", -1.5: "-3/2", -0.5: "-1/2"}
+    for xv in [-1.5, -0.5, 0.5, 1.5]:
         xx = ax + (xv + 2) / 4 * 300
         s.line((xx, ay), (xx, ey), color=AMBER, sw=1, dash="4 5")
-        s.text(xx, ay + 18, "1/2" if xv == 0.5 else "3/2", size=10.5,
+        s.text(xx, ay + 18, xlabels[xv], size=10.5,
                fill=AMBER, anchor="middle", family=MONO)
-    s.line((ax + 2.5 / 4 * 300, ay), (ax + 3.5 / 4 * 300, ay), color=GREEN,
-           sw=4, opacity=0.5)
-    s.text(54, 500, "V 的开区间原像还是开区间：f 连续。", size=11.5, fill=MUTED)
+    for xa, xb in [(-1.5, -0.5), (0.5, 1.5)]:
+        s.line((ax + (xa + 2) / 4 * 300, ay),
+               (ax + (xb + 2) / 4 * 300, ay), color=GREEN,
+               sw=4, opacity=0.5)
+    s.text(54, 500, "V 的原像是两段开区间：f 连续。", size=11.5, fill=MUTED)
 
     # right: step function
     panel(s, 470, 145, 400, 380)
-    label(s, 494, 180, "不连续：阶梯函数", color=RED, size=15, weight="700")
+    label(s, 480, 170, "不连续：阶梯函数", color=RED, size=14, weight="700")
     ax, ay = 530, 470
     ex, ey = 840, 210
     axes(s, ax, ay, ex, ey)
@@ -222,14 +333,14 @@ def fig_continuity():
     s.text(40, 566, "“确认 f(x) ∈ V”被翻译成“确认 x ∈ f⁻¹(V)”；连续性保证这个翻译还是有限的。",
            size=13.2, fill=INK)
     s.text(40, 592, "不连续的点，就是翻译需要无限信息的地方。", size=12.4, fill=MUTED)
-    s.save("comp-03-continuity")
+    s.save("comp-04-continuity")
 
 
 # ----------------------------------------------------------------- figure 4
 def fig_diagonal():
     h = 560
     s = SVG(W, h)
-    kicker(s, "图 4 / THE DIAGONAL IS CLOSED, NOT OPEN")
+    kicker(s, "图 5 / THE DIAGONAL IS CLOSED, NOT OPEN")
     title(s, "相等为什么不能被确认",
           "任何有限精度的盒子，都同时包含对角线上的点和不在对角线上的点")
 
@@ -259,14 +370,14 @@ def fig_diagonal():
            size=13.6, fill=INK)
     s.text(120, 536, "没有任何有限的盒子能确认“这两个数相等”——盒子外面总还有不相等的一对。",
            size=12.6, fill=MUTED)
-    s.save("comp-04-equality")
+    s.save("comp-05-equality")
 
 
 # ----------------------------------------------------------------- figure 5
 def fig_hierarchy():
     h = 580
     s = SVG(W, h)
-    kicker(s, "图 5 / ALL FUNCTIONS ⊃ CONTINUOUS ⊃ COMPUTABLE")
+    kicker(s, "图 6 / ALL FUNCTIONS ⊃ CONTINUOUS ⊃ COMPUTABLE")
     title(s, "连续已经很多，可计算只是其中可数的一小撮",
           "“连续 = 可计算”说的是结构，不是数量")
 
@@ -300,14 +411,14 @@ def fig_hierarchy():
            size=13.2, fill=INK)
     s.text(40, 566, "可计算 = 连续 + 有效：形状由拓扑决定，内容由 realizer 是不是程序决定。",
            size=12.4, fill=MUTED)
-    s.save("comp-05-hierarchy")
+    s.save("comp-06-hierarchy")
 
 
 # ----------------------------------------------------------------- figure 6
 def fig_pipeline():
     h = 440
     s = SVG(W, h)
-    kicker(s, "图 6 / THE INFORMATION PIPELINE")
+    kicker(s, "图 7 / THE INFORMATION PIPELINE")
     title(s, "从数据类型到可计算性",
           "每一步都在丢掉一些东西，留下的正好是“有限信息能确认的结构”")
 
@@ -337,7 +448,7 @@ def fig_pipeline():
            size=12.8, fill=INK)
     s.text(40, 396, "连续性决定了哪些函数能被连续地实现；有效性决定了哪些 realizer 能被算法算出。",
            size=12.8, fill=INK)
-    s.save("comp-06-pipeline")
+    s.save("comp-07-pipeline")
 
 
 # ----------------------------------------------------------------- cover
@@ -394,6 +505,7 @@ def card_cover():
 
 if __name__ == "__main__":
     fig_prefix()
+    fig_epsilon_delta()
     fig_square()
     fig_continuity()
     fig_diagonal()
