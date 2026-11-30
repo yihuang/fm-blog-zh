@@ -5,18 +5,23 @@
 
 ## 本地预览
 
-建议使用 Ruby 3.x（GitHub Pages 的构建环境也使用 Ruby 3）。如果系统自带的 Ruby 较旧，建议用 rbenv 或 asdf 安装 Ruby 3.1+：
+站点需要 Ruby 3.x（GitHub Pages 的构建环境同样使用 Ruby 3）。推荐用仓库自带的 Nix devshell，里面已经固定了 Ruby 3.4 + Bundler 2.4：
 
 ```bash
-bundle install
-bundle exec jekyll serve
+nix develop          # 进入 devshell（首次会下载 ruby）
+bundle install       # gem 装到 ./vendor/bundle，只需跑一次
+jekyll serve         # devshell 里 jekyll 已别名到 bundle exec jekyll
 ```
 
 打开 <http://127.0.0.1:4000/fm-blog-zh/>。如果希望本地地址不带 `baseurl`：
 
 ```bash
-bundle exec jekyll serve --baseurl ""
+jekyll serve --baseurl ""
 ```
+
+不想用 Nix 的话，用 rbenv / asdf 装 Ruby 3.1+，然后 `bundle install && bundle exec jekyll serve` 即可。
+
+注意：不要用 `nix profile install nixpkgs#jekyll` 得到的 jekyll。那个包自带 `GEM_PATH`，看不到本仓库 `Gemfile` 里的 minima / 插件（而且它是 jekyll 4.x，与 GitHub Pages 的 3.10 行为不同），直接跑会报 `The minima theme could not be found`。
 
 ## 写文章
 
@@ -75,6 +80,7 @@ image: /images/example.png
 ```text
 _config.yml          站点配置
 _posts/              文章（Markdown）
+_hidden/             存稿（不进入首页/标签/feed 的隐藏集合）
 _layouts/            home / post / page / tags 布局
 _includes/           header、footer、post-card 等片段
 assets/main.scss     基于 Minima 的自定义样式
@@ -96,6 +102,7 @@ GitHub Pages 会直接从 `main` 分支的根目录构建这个 Jekyll 站点，
 `python3 figures/build.py` 会重新生成 liveness 文章的 SVG/PNG 插图（需要 ImageMagick）；
 `python3 figures/topology.py` 生成拓扑学文章的插图；
 `python3 figures/winding.py` 生成绕数文章的插图（复用 `topology.py` 的 SVG 助手）；
+`python3 figures/computable.py` 生成“连续就是可计算”的插图（同样复用 `topology.py`）；
 `python3 figures/ai.py` 生成抽象解释文章的插图；
 `python3 figures/sl.py` 生成分离逻辑文章的插图（复用 `ai.py` 里的 SVG 助手与配色）。
 首页卡片使用的 `images/00-cover-card.png` 是从 `images/00-cover.png` 裁出的缩略图；

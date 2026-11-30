@@ -17,6 +17,8 @@ figure_count: 8
 toc: true
 cover: /images/wind-cover-card.png
 image: /images/wind-cover.png
+permalink: /posts/winding-number/
+sitemap: false
 ---
 
 > 这是「拓扑学慢讲」系列的第一篇。\

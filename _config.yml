@@ -45,11 +45,16 @@ feed:
   excerpt_only: false
 
 # Keep generated output and build tooling out of the site
+collections:
+  hidden:
+    output: true   # 存稿：不进入 site.posts，因此不上首页/标签/feed/pager
+
 exclude:
   - figures
   - Gemfile
   - Gemfile.lock
   - README.md
+  - AGENTS.md
   - vendor
   - .bundle
   - images/src
