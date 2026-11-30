@@ -38,4 +38,4 @@
 
 ## 当前
 
-- 下一篇候选：Scott 域、locale、精确实数算术、抽象解释的拓扑。
+- 下一篇候选：Scott 域、formal topology / 构造性 locale、抽象解释的拓扑。
