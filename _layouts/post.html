@@ -165,3 +165,13 @@ layout: default
   })();
 </script>
 {%- endif -%}
+
+<script>
+  (function () {
+    var math = /[ℕℝ𝔹⊥⊑⊔↑⊆⋂⋃→⇀↦≅∈∉≤≥≠∞]/;
+    document.querySelectorAll('.post-content code').forEach(function (el) {
+      if (el.closest('pre')) return;
+      if (math.test(el.textContent)) el.classList.add('math');
+    });
+  })();
+</script>
