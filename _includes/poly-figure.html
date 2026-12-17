@@ -1,0 +1,12 @@
+<figure class="pf-figure" data-pf="{{ include.id }}" id="fig-{{ include.id }}">
+  <div class="pf-frame">
+    <div class="pf-toolbar" data-pf-controls></div>
+    <p class="pf-mobile-hint" aria-hidden="true">← 左右滑动查看完整图 →</p>
+    <div class="pf-scroller" data-pf-scroller>
+      <div class="pf-stage" data-pf-stage></div>
+    </div>
+    <div class="pf-readout" data-pf-readout aria-live="polite"></div>
+    <noscript><p class="pf-fallback">这张交互图需要 JavaScript；它的结论已经写在正文里。</p></noscript>
+  </div>
+  <figcaption class="pf-caption"><span class="pf-figlabel">图 {{ include.number }}</span> {{ include.caption }}</figcaption>
+</figure>

@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">一个 PFunctor，四种用法</title>
+  <desc id="desc">同一套形状与端口，在 Mathlib、CSLib、PolyFun 和 VCVio 中分别承载数据类型、程序与逻辑、交互协议与验证，以及密码学证明。</desc>
+  <defs>
+    <pattern id="paper-grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#23272E" stroke-opacity=".045" stroke-width="1"/>
+    </pattern>
+    <filter id="card-shadow" x="-10%" y="-20%" width="120%" height="160%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#3C2D1E" flood-opacity=".08"/>
+    </filter>
+    <style>
+      .serif { font-family: "Songti SC", "STSong", "Noto Serif CJK SC", Georgia, serif; }
+      .sans { font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; }
+      .mono { font-family: "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace; }
+    </style>
+  </defs>
+
+  <rect width="1600" height="900" fill="#F2ECE1"/>
+  <rect width="1600" height="900" fill="url(#paper-grid)"/>
+
+  <circle cx="104" cy="86" r="7" fill="#BF4A32"/>
+  <text x="124" y="94" class="sans" font-size="22" font-weight="600" letter-spacing="5" fill="#BF4A32">形式化笔记 / LEAN 4</text>
+
+  <text x="96" y="174" class="serif" font-size="58" font-weight="700" fill="#23272E">一个底座，四种用法</text>
+  <text x="100" y="220" class="sans" font-size="27" fill="#6E675D">同一条 PFunctor，被不同层加上数据、程序、逻辑与证明。</text>
+
+  <g filter="url(#card-shadow)">
+    <rect x="100" y="265" width="1400" height="140" rx="20" fill="#FBF7F0" stroke="#E6DCCB" stroke-width="2"/>
+    <rect x="100" y="285" width="9" height="100" rx="4.5" fill="#4B453C"/>
+    <text x="136" y="318" class="mono" font-size="20" fill="#8B8377">01</text>
+    <text x="184" y="320" class="sans" font-size="34" font-weight="700" fill="#23272E">Mathlib</text>
+    <text x="184" y="366" class="sans" font-size="22" fill="#7A7468">基础定义</text>
+    <text x="430" y="326" class="mono" font-size="28" fill="#23272E">PFunctor { A, B }  ·  Obj  ·  map  ·  W / M</text>
+    <text x="430" y="368" class="sans" font-size="22" fill="#5E574D">形状、端口与最小/最大不动点</text>
+    <text x="1408" y="335" text-anchor="end" class="sans" font-size="24" font-weight="600" fill="#4B453C">数据类型</text>
+  </g>
+
+  <g filter="url(#card-shadow)">
+    <rect x="100" y="425" width="1400" height="140" rx="20" fill="#FBF7F0" stroke="#E6DCCB" stroke-width="2"/>
+    <rect x="100" y="445" width="9" height="100" rx="4.5" fill="#BF4A32"/>
+    <text x="136" y="478" class="mono" font-size="20" fill="#8B8377">02</text>
+    <text x="184" y="480" class="sans" font-size="34" font-weight="700" fill="#23272E">CSLib</text>
+    <text x="184" y="526" class="sans" font-size="22" fill="#7A7468">可复用层</text>
+    <text x="430" y="486" class="mono" font-size="28" fill="#23272E">PFunctor.FreeM  ·  Modal  ·  HML</text>
+    <text x="430" y="528" class="sans" font-size="22" fill="#5E574D">请求树、通用逻辑与可继承的证明基础设施</text>
+    <text x="1408" y="495" text-anchor="end" class="sans" font-size="24" font-weight="600" fill="#BF4A32">程序与逻辑</text>
+  </g>
+
+  <g filter="url(#card-shadow)">
+    <rect x="100" y="585" width="1400" height="140" rx="20" fill="#FBF7F0" stroke="#E6DCCB" stroke-width="2"/>
+    <rect x="100" y="605" width="9" height="100" rx="4.5" fill="#2F7D6B"/>
+    <text x="136" y="638" class="mono" font-size="20" fill="#8B8377">03</text>
+    <text x="184" y="640" class="sans" font-size="34" font-weight="700" fill="#23272E">PolyFun</text>
+    <text x="184" y="686" class="sans" font-size="22" fill="#7A7468">交互系统</text>
+    <text x="430" y="646" class="mono" font-size="28" fill="#23272E">Lens  ·  Handler  ·  ITree  ·  TypeTree  ·  WP</text>
+    <text x="430" y="688" class="sans" font-size="22" fill="#5E574D">效应、协议、开放系统与程序逻辑</text>
+    <text x="1408" y="655" text-anchor="end" class="sans" font-size="24" font-weight="600" fill="#2F7D6B">交互与验证</text>
+  </g>
+
+  <g filter="url(#card-shadow)">
+    <rect x="100" y="745" width="1400" height="140" rx="20" fill="#FBF7F0" stroke="#E6DCCB" stroke-width="2"/>
+    <rect x="100" y="765" width="9" height="100" rx="4.5" fill="#8A6A2F"/>
+    <text x="136" y="798" class="mono" font-size="20" fill="#8B8377">04</text>
+    <text x="184" y="800" class="sans" font-size="34" font-weight="700" fill="#23272E">VCVio</text>
+    <text x="184" y="846" class="sans" font-size="22" fill="#7A7468">密码学</text>
+    <text x="430" y="806" class="mono" font-size="28" fill="#23272E">OracleComp = PFunctor.FreeM  ·  QueryImpl ↔ Handler</text>
+    <text x="430" y="848" class="sans" font-size="22" fill="#5E574D">安全游戏、归约与机器检查的密码学证明</text>
+    <text x="1408" y="815" text-anchor="end" class="sans" font-size="24" font-weight="600" fill="#8A6A2F">密码学证明</text>
+  </g>
+
+</svg>

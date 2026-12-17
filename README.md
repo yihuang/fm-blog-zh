@@ -75,6 +75,10 @@ image: /images/example.png
 目录默认包含 `h2` 标题，级别由 `_config.yml` 中的 `toc_levels` 控制。
 桌面端（≥ 1220px）会把这份目录克隆成右侧浮动栏，并随滚动高亮当前章节；窗口较窄或没有启用 `toc: true` 时保留正文里的折叠目录（无 JS 时也会回退到它）。
 
+标题较长时，可以在 front matter 里加 `long_title: true`，文章页标题会在桌面端使用稍小的字号，避免长标题最后一个字单独换行。
+
+文章里有数学公式时，在 front matter 里加 `math: true`。正文用 `$...$` 写行内公式、`$$...$$` 写独立公式；页面会加载 `assets/katex/` 里的本地 KaTeX（CSS、JS、字体），由 `assets/js/math.js` 在浏览器端渲染。`_config.yml` 中的 `math_engine: null` 让 Kramdown 保留 `$$` 块，不把它改写成 MathJax 标记。
+
 ## 目录结构
 
 ```text

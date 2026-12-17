@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">多项式函子：接口的形状与反向接线</title>
+  <desc id="desc">左侧是文章标题；右侧是一张接口图：源 List 形状通过箭头选到目标 Maybe 形状，目标端口再用反向的线接回源端口。</desc>
+  <defs>
+    <radialGradient id="glow-red" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(600 420) scale(760)">
+      <stop offset="0" stop-color="#BF4A32" stop-opacity=".11"/>
+      <stop offset="1" stop-color="#BF4A32" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-green" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1380 760) scale(520)">
+      <stop offset="0" stop-color="#2F7D6B" stop-opacity=".1"/>
+      <stop offset="1" stop-color="#2F7D6B" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="paper-grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#23272E" stroke-opacity=".055" stroke-width="1"/>
+    </pattern>
+    <pattern id="dot-grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.5" fill="#7A7468" opacity=".22"/>
+    </pattern>
+    <filter id="card-shadow" x="-30%" y="-30%" width="160%" height="180%">
+      <feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#3C2D1E" flood-opacity=".13"/>
+    </filter>
+    <filter id="small-shadow" x="-30%" y="-30%" width="160%" height="180%">
+      <feDropShadow dx="0" dy="8" stdDeviation="9" flood-color="#3C2D1E" flood-opacity=".1"/>
+    </filter>
+    <marker id="wire-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2F7D6B"/>
+    </marker>
+    <marker id="shape-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#23272E"/>
+    </marker>
+    <style>
+      .serif { font-family: "Songti SC", "STSong", "Noto Serif CJK SC", Georgia, serif; }
+      .sans { font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; }
+      .math { font-family: "Times New Roman", "Songti SC", STSong, serif; font-style: italic; }
+    </style>
+  </defs>
+
+  <rect width="1600" height="900" fill="#F2ECE1"/>
+  <rect width="1600" height="900" fill="url(#paper-grid)"/>
+  <rect width="1600" height="900" fill="url(#glow-red)"/>
+  <rect width="1600" height="900" fill="url(#glow-green)"/>
+
+  <!-- Left: editorial title block -->
+  <g>
+    <circle cx="106" cy="122" r="7" fill="#BF4A32"/>
+    <text x="126" y="130" class="sans" font-size="22" font-weight="600" letter-spacing="6" fill="#BF4A32">形式化笔记 / 编程语言</text>
+
+    <text x="96" y="330" class="serif" font-size="132" font-weight="700" letter-spacing="3" fill="#23272E">多项式函子</text>
+
+    <path d="M 102 376 H 742" stroke="#BF4A32" stroke-width="2" stroke-dasharray="2 8" opacity=".65"/>
+
+    <text x="102" y="444" class="serif" font-size="48" font-weight="600" fill="#4B453C">接口的形状与反向接线</text>
+    <text x="104" y="490" class="sans" font-size="25" fill="#7A7468">从 Maybe、List 到透镜与状态机</text>
+
+    <text x="102" y="642" class="sans" font-size="27" font-weight="600" fill="#4B453C">一门跨领域共享的接口语言</text>
+    <text x="102" y="684" class="sans" font-size="27" fill="#5E574D">形状选择向前，端口需求向后。</text>
+
+    <text x="100" y="800" class="math" font-size="58" fill="#23272E">P(X) = Σ<tspan baseline-shift="sub" font-size="32" font-style="normal">s</tspan> X<tspan baseline-shift="super" font-size="34" font-style="normal">A</tspan><tspan baseline-shift="sub" font-size="22" font-style="normal">s</tspan></text>
+    <text x="106" y="844" class="sans" font-size="18" letter-spacing="3" fill="#8B8377">SHAPE · PORT · LENS · MACHINE</text>
+  </g>
+
+  <!-- Right: the interface board -->
+  <g>
+    <rect x="836" y="104" width="690" height="700" rx="34" fill="#FBF7F0" stroke="#E6DCCB" stroke-width="2" filter="url(#small-shadow)"/>
+    <rect x="870" y="138" width="622" height="632" rx="22" fill="url(#dot-grid)" opacity=".8"/>
+
+    <!-- decorative big sigma in the board -->
+    <text x="1464" y="742" text-anchor="end" class="math" font-size="220" fill="#BF4A32" opacity=".06">Σ</text>
+
+    <!-- target card -->
+    <g filter="url(#card-shadow)">
+      <rect x="1132" y="170" width="344" height="220" rx="26" fill="#FFF6EF" stroke="#BF4A32" stroke-width="3"/>
+      <text x="1160" y="208" class="sans" font-size="18" font-weight="600" letter-spacing="2" fill="#BF4A32">目标 Q = Maybe</text>
+      <text x="1304" y="286" text-anchor="middle" class="serif" font-size="62" font-weight="700" fill="#23272E">Just</text>
+    </g>
+    <!-- target port -->
+    <g filter="url(#small-shadow)">
+      <circle cx="1304" cy="338" r="27" fill="#FFFDF8" stroke="#E6DCCB" stroke-width="2"/>
+      <circle cx="1304" cy="338" r="21" fill="#2F7D6B"/>
+      <text x="1304" y="345" text-anchor="middle" class="sans" font-size="21" font-weight="700" fill="#FFF9F0">A</text>
+    </g>
+
+    <!-- source card -->
+    <g filter="url(#card-shadow)">
+      <rect x="880" y="548" width="480" height="172" rx="26" fill="#FFFDF8" stroke="#23272E" stroke-width="2.5"/>
+      <text x="908" y="684" class="sans" font-size="28" font-weight="600" fill="#23272E">源 P = List</text>
+      <text x="1332" y="684" text-anchor="end" class="sans" font-size="19" fill="#7A7468">长度 3</text>
+    </g>
+    <!-- source ports -->
+    <g>
+      <circle cx="968" cy="590" r="31" fill="#FFFDF8" stroke="#E6DCCB" stroke-width="2"/>
+      <circle cx="968" cy="590" r="25" fill="#2F7D6B"/>
+      <text x="968" y="598" text-anchor="middle" class="sans" font-size="23" font-weight="700" fill="#FFF9F0">A</text>
+
+      <circle cx="1120" cy="590" r="31" fill="#FFFDF8" stroke="#E6DCCB" stroke-width="2"/>
+      <circle cx="1120" cy="590" r="25" fill="#BF4A32"/>
+      <text x="1120" y="598" text-anchor="middle" class="sans" font-size="23" font-weight="700" fill="#FFF9F0">B</text>
+
+      <circle cx="1272" cy="590" r="31" fill="#FFFDF8" stroke="#E6DCCB" stroke-width="2"/>
+      <circle cx="1272" cy="590" r="25" fill="#946326"/>
+      <text x="1272" y="598" text-anchor="middle" class="sans" font-size="23" font-weight="700" fill="#FFF9F0">C</text>
+    </g>
+
+    <!-- reverse wire -->
+    <path d="M 1304 366 C 1304 474, 968 436, 968 555" fill="none" stroke="#2F7D6B" stroke-width="5" stroke-linecap="round" marker-end="url(#wire-arrow)"/>
+    <circle cx="1304" cy="366" r="5" fill="#2F7D6B"/>
+    <text x="1186" y="462" class="sans" font-size="18" fill="#2F7D6B" transform="rotate(-20 1186 462)">端口反向接回</text>
+
+    <!-- shape arrow -->
+    <path d="M 1354 556 C 1456 530, 1492 466, 1440 392" fill="none" stroke="#23272E" stroke-width="2.4" stroke-dasharray="8 8" marker-end="url(#shape-arrow)" opacity=".8"/>
+    <text x="1448" y="486" class="sans" font-size="18" fill="#5E574D" transform="rotate(-58 1448 486)">形状向前选</text>
+
+    <text x="1080" y="782" text-anchor="middle" class="sans" font-size="18" letter-spacing="2" fill="#8B8377">一个多态映射 = 选形状 + 反向接线</text>
+  </g>
+
+  <!-- a few quiet port marks in the margin -->
+  <g fill="none" stroke="#23272E" stroke-opacity=".16">
+    <circle cx="778" cy="760" r="7"/>
+    <circle cx="806" cy="760" r="7"/>
+    <circle cx="778" cy="788" r="7"/>
+    <circle cx="806" cy="788" r="7"/>
+  </g>
+</svg>

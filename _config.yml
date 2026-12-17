@@ -28,6 +28,9 @@ kramdown:
   hard_wrap: false
   auto_ids: true
   toc_levels: 2..3
+  # Math is rendered client-side with KaTeX (assets/js/math.js), so keep
+  # $$...$$ blocks as text instead of converting them to MathJax markers.
+  math_engine: null
   # GitHub Pages enables Rouge; the stylesheet normalises its markup into the
   # site's plain dark code block so local and production output match.
   syntax_highlighter: rouge

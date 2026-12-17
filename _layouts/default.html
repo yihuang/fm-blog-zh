@@ -8,5 +8,10 @@
     {{ content }}
   </main>
   {%- include footer.html -%}
+  {%- if page.math -%}
+  <script src="{{ '/assets/katex/katex.min.js' | relative_url }}" defer></script>
+  <script src="{{ '/assets/katex/contrib/auto-render.min.js' | relative_url }}" defer></script>
+  <script src="{{ '/assets/js/math.js' | relative_url }}" defer></script>
+  {%- endif -%}
 </body>
 </html>

@@ -10,6 +10,9 @@
   {%- endif -%}
   <meta name="theme-color" content="#F2ECE1">
   <link rel="icon" href="{{ '/assets/favicon.svg' | relative_url }}" type="image/svg+xml">
+  {%- if page.math -%}
+  <link rel="stylesheet" href="{{ '/assets/katex/katex.min.css' | relative_url }}">
+  {%- endif -%}
   <link rel="stylesheet" href="{{ '/assets/main.css' | relative_url }}">
   {%- feed_meta -%}
 </head>

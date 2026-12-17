@@ -24,7 +24,7 @@ layout: default
       <article class="article-card post h-entry" itemscope itemtype="http://schema.org/BlogPosting">
         <header class="post-header">
           <p class="kicker">{{ page.categories | join: ' · ' | default: '文章' }}</p>
-          <h1 class="post-title p-name" itemprop="name headline">{{ page.title | escape }}</h1>
+          <h1 class="post-title p-name{% if page.long_title %} post-title--long{% endif %}" itemprop="name headline">{{ page.title | escape }}</h1>
           {%- if page.subtitle -%}
           <p class="post-subtitle">{{ page.subtitle }}</p>
           {%- endif -%}
